@@ -1,5 +1,6 @@
 const logo = "/finbiz-logo-dark.svg";
 import { useI18n } from "@/lib/i18n";
+import { GOOGLE_PROFILE_URL } from "@/lib/links";
 
 const Footer = () => {
   const { t } = useI18n();
@@ -18,6 +19,7 @@ const Footer = () => {
               <a href="/#pricing" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.pricing")}</a>
               <a href="/#about" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.about")}</a>
               <a href="/#contact" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.contact")}</a>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("contact.google")}</a>
             </div>
           </div>
           <div>

@@ -169,6 +169,7 @@ const t: Translations = {
   "contact.sent.desc": { ru: "Мы свяжемся с вами в ближайшее время", en: "We'll contact you shortly", pl: "Skontaktujemy się wkrótce" },
   "contact.address": { ru: "Адрес", en: "Address", pl: "Adres" },
   "contact.hours": { ru: "Часы работы", en: "Working hours", pl: "Godziny pracy" },
+  "contact.google": { ru: "Отзывы в Google", en: "Google reviews", pl: "Opinie w Google" },
   "contact.hours.val": { ru: "Пн — Пт: 10:00 — 18:00", en: "Mon — Fri: 10:00 — 18:00", pl: "Pon — Pt: 10:00 — 18:00" },
   "contact.call": { ru: "Позвонить", en: "Call us", pl: "Zadzwoń" },
 
