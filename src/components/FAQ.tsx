@@ -14,17 +14,17 @@ const faqData: { q: Record<Lang, string>; a: Record<Lang, string> }[] = [
   {
     q: { ru: "Нужно ли мне регистрироваться как плательщик VAT?", en: "Do I need to register as a VAT payer?", pl: "Czy muszę rejestrować się jako płatnik VAT?" },
     a: {
-      ru: "Если ваш годовой оборот превышает 200 000 zł, регистрация VAT обязательна. Для некоторых видов деятельности (например, юридические услуги) регистрация VAT обязательна вне зависимости от оборота. IT-компании часто регистрируются добровольно для возврата VAT.",
-      en: "If your annual turnover exceeds 200,000 PLN, VAT registration is mandatory. For some activities (e.g., legal services), VAT registration is required regardless of turnover. IT companies often register voluntarily to reclaim VAT.",
-      pl: "Jeśli roczny obrót przekracza 200 000 zł, rejestracja VAT jest obowiązkowa. Dla niektórych rodzajów działalności (np. usługi prawne) rejestracja VAT jest wymagana niezależnie od obrotu. Firmy IT często rejestrują się dobrowolnie, aby odliczyć VAT.",
+      ru: "С 2026 года регистрация VAT обязательна, если годовой оборот превышает 240 000 zł (при открытии бизнеса в течение года лимит считается пропорционально). Для некоторых видов деятельности (например, юридические услуги) регистрация VAT обязательна вне зависимости от оборота. IT-компании часто регистрируются добровольно для возврата VAT.",
+      en: "Since 2026, VAT registration is mandatory once annual turnover exceeds PLN 240,000 (pro rata if you start mid-year). For some activities (e.g., legal services), VAT registration is required regardless of turnover. IT companies often register voluntarily to reclaim VAT.",
+      pl: "Od 2026 r. rejestracja VAT jest obowiązkowa po przekroczeniu 240 000 zł rocznej sprzedaży (przy rozpoczęciu działalności w trakcie roku limit liczy się proporcjonalnie). Dla niektórych rodzajów działalności (np. usługi prawne) rejestracja VAT jest wymagana niezależnie od obrotu. Firmy IT często rejestrują się dobrowolnie, aby odliczyć VAT.",
     },
   },
   {
-    q: { ru: "Что такое KSeF и как это повлияет на мой бизнес?", en: "What is KSeF and how will it affect my business?", pl: "Czym jest KSeF i jak wpłynie na moją firmę?" },
+    q: { ru: "Что такое KSeF и как он влияет на мой бизнес?", en: "What is KSeF and how does it affect my business?", pl: "Czym jest KSeF i jak wpływa na moją firmę?" },
     a: {
-      ru: "KSeF (Krajowy System e-Faktur) — это государственная система электронных счетов-фактур в Польше. Она станет обязательной для всех предпринимателей. Все счета будут выставляться через единую платформу. Мы поможем вам подготовиться и интегрировать KSeF в вашу бухгалтерию.",
-      en: "KSeF (National e-Invoice System) is Poland's government electronic invoice system. It will become mandatory for all entrepreneurs. All invoices will be issued through a unified platform. We'll help you prepare and integrate KSeF into your accounting.",
-      pl: "KSeF (Krajowy System e-Faktur) to państwowy system fakturowania elektronicznego. Stanie się obowiązkowy dla wszystkich przedsiębiorców. Wszystkie faktury będą wystawiane przez jedną platformę. Pomożemy Ci przygotować się i zintegrować KSeF z księgowością.",
+      ru: "KSeF (Krajowy System e-Faktur) — это государственная система электронных счетов-фактур в Польше. С 1 февраля 2026 года все предприниматели получают счета через KSeF, с 1 апреля 2026 года большинство обязаны их там выставлять, а с 1 января 2027 года — и самые малые фирмы (продажи по счетам до 10 000 zł в месяц). Мы поможем настроить работу с KSeF.",
+      en: "KSeF (National e-Invoice System) is Poland's government electronic invoice system. Since 1 February 2026 all businesses receive invoices through KSeF; since 1 April 2026 most must issue them there, and from 1 January 2027 so do the smallest businesses (invoiced sales up to PLN 10,000 a month). We'll help you set up KSeF.",
+      pl: "KSeF (Krajowy System e-Faktur) to państwowy system fakturowania elektronicznego. Od 1 lutego 2026 r. wszyscy przedsiębiorcy odbierają faktury w KSeF, od 1 kwietnia 2026 r. większość musi je w nim wystawiać, a od 1 stycznia 2027 r. także najmniejsze firmy (sprzedaż fakturowana do 10 000 zł miesięcznie). Pomożemy skonfigurować pracę z KSeF.",
     },
   },
   {

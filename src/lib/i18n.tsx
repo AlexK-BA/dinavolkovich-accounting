@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 export type Lang = "ru" | "en" | "pl";
 
@@ -42,9 +42,9 @@ const t: Translations = {
   },
   "services.s2.title": { ru: "Бухгалтерия sp. z o.o.", en: "Sp. z o.o. Accounting", pl: "Księgowość sp. z o.o." },
   "services.s2.desc": {
-    ru: "Полная бухгалтерия для компаний, включая KPiR, CIT, VAT, годовую отчётность.",
-    en: "Full accounting for companies including KPiR, CIT, VAT, annual reports.",
-    pl: "Pełna księgowość dla spółek, w tym KPiR, CIT, VAT, sprawozdania roczne.",
+    ru: "Полная бухгалтерия (księgi rachunkowe) для компаний: CIT, VAT, годовая финансовая отчётность.",
+    en: "Full bookkeeping (księgi rachunkowe) for companies: CIT, VAT, annual financial statements.",
+    pl: "Pełna księgowość (księgi rachunkowe) dla spółek: CIT, VAT, sprawozdania finansowe.",
   },
   "services.s3.title": { ru: "Кадры и зарплаты", en: "Payroll & HR", pl: "Kadry i płace" },
   "services.s3.desc": {
@@ -185,31 +185,6 @@ const t: Translations = {
   // FAQ
   "faq.title": { ru: "Часто задаваемые вопросы", en: "Frequently Asked Questions", pl: "Najczęściej zadawane pytania" },
   "faq.desc": { ru: "Ответы на популярные вопросы предпринимателей", en: "Answers to common questions from entrepreneurs", pl: "Odpowiedzi na popularne pytania przedsiębiorców" },
-
-  // Calculator
-  "calc.title": { ru: "Калькулятор налогов", en: "Tax Calculator", pl: "Kalkulator podatków" },
-  "calc.desc": { ru: "Сравните рычалт и огульне для JDG в Польше", en: "Compare ryczałt and ogólne for JDG in Poland", pl: "Porównaj ryczałt i ogólne dla JDG w Polsce" },
-  "calc.income": { ru: "Месячный доход (brutto)", en: "Monthly income (gross)", pl: "Miesięczny przychód (brutto)" },
-  "calc.annual": { ru: "Годовой доход", en: "Annual income", pl: "Przychód roczny" },
-  "calc.recommendation": { ru: "Рекомендация", en: "Recommendation", pl: "Rekomendacja" },
-  "calc.savings": { ru: "Экономия", en: "Savings", pl: "Oszczędność" },
-  "calc.net.year": { ru: "чистыми/год", en: "net/year", pl: "netto/rok" },
-  "calc.better": { ru: "Лучше", en: "Better", pl: "Lepiej" },
-  "calc.ryczalt": { ru: "Рычалт 3%", en: "Ryczałt 3%", pl: "Ryczałt 3%" },
-  "calc.ogolne": { ru: "Огульне 12%", en: "Ogólne 12%", pl: "Ogólne 12%" },
-  "calc.ryczalt.desc": { ru: "Фиксированная ставка от дохода", en: "Fixed rate on revenue", pl: "Stała stawka od przychodu" },
-  "calc.ogolne.desc": { ru: "Прогрессивная шкала PIT", en: "Progressive PIT scale", pl: "Progresywna skala PIT" },
-  "calc.tax": { ru: "Налог", en: "Tax", pl: "Podatek" },
-  "calc.zus": { ru: "ZUS", en: "ZUS", pl: "ZUS" },
-  "calc.health": { ru: "Здравоохранение", en: "Health insurance", pl: "Składka zdrowotna" },
-  "calc.total.deductions": { ru: "Всего отчислений", en: "Total deductions", pl: "Łączne odliczenia" },
-  "calc.net.monthly": { ru: "Чистыми в месяц", en: "Net monthly", pl: "Netto miesięcznie" },
-  "calc.net.annual": { ru: "Чистыми в год", en: "Net annual", pl: "Netto rocznie" },
-  "calc.disclaimer": {
-    ru: "* Расчёты приблизительные для JDG. Ульга на старт — 6 мес, преф. ZUS — 24 мес. Без хоробовей.",
-    en: "* Calculations are approximate for JDG. Start-up relief — 6 months, preferential ZUS — 24 months. Without sickness insurance.",
-    pl: "* Obliczenia przybliżone dla JDG. Ulga na start — 6 mies., preferencyjny ZUS — 24 mies. Bez chorobowego.",
-  },
 };
 
 interface I18nContextType {
@@ -224,8 +199,35 @@ const I18nContext = createContext<I18nContextType>({
   t: (key) => key,
 });
 
+const LANGS: Lang[] = ["pl", "ru", "en"];
+const STORAGE_KEY = "finbiz-lang";
+
+function initialLang(): Lang {
+  if (typeof window === "undefined") return "pl";
+  const fromUrl = new URLSearchParams(window.location.search).get("lang");
+  if (fromUrl && LANGS.includes(fromUrl as Lang)) return fromUrl as Lang;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved && LANGS.includes(saved as Lang)) return saved as Lang;
+  } catch {
+    // storage unavailable (private mode, sandboxed preview)
+  }
+  return "pl";
+}
+
 export const I18nProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLang] = useState<Lang>("pl");
+  const [lang, setLangState] = useState<Lang>(initialLang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // ignore
+    }
+  }, [lang]);
+
+  const setLang = (next: Lang) => setLangState(next);
 
   const translate = (key: string): string => {
     return t[key]?.[lang] ?? key;

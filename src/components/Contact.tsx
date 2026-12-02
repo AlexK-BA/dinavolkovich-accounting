@@ -10,7 +10,7 @@ const Contact = () => {
 
   const serviceOption = selectedService && serviceName[selectedService] ? selectedService : "";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const chosenType = String(data.get("type") || "");
