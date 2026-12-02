@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
+import { GOOGLE_PROFILE_URL, TELEGRAM_URL } from "@/lib/links";
 import { useI18n } from "@/lib/i18n";
 
 const Contact = () => {
@@ -97,7 +98,8 @@ const Contact = () => {
               </div>
             </div>
             <div className="flex gap-3 pt-4">
-              <a href="https://t.me/FinBizC" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-md border border-border text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">Telegram</a>
+              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-md border border-border text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">Telegram</a>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-md border border-border text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">{t("contact.google")}</a>
               <a href="tel:511183644" className="px-5 py-2.5 rounded-md border border-border text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors">{t("contact.call")}</a>
             </div>
           </motion.div>
