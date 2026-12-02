@@ -11,7 +11,8 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     host: "::",
-    allowedHosts: ["sb-4cw6s6g8pmle.vercel.run"],
+    // Extra dev hosts (e.g. sandbox previews): VITE_ALLOWED_HOSTS=host1,host2
+    allowedHosts: (process.env.VITE_ALLOWED_HOSTS ?? "").split(",").filter(Boolean),
     port: 8080,
     hmr: {
       overlay: false,

@@ -1,73 +1,42 @@
-# Welcome to your Lovable project
+# FINBIZ CENTRUM — finbizcentrum.pl
 
-## Project info
+Website of FINBIZ CENTRUM (accounting office, Warsaw) with tax calculators for JDG, JDG + VAT and sp. z o.o.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Stack: Vite + React 18 + TypeScript + Tailwind/shadcn. Hosted on GitHub Pages (custom domain via `CNAME`).
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run locally
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+npm run dev        # http://localhost:8080
+npm test           # calculator tests
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+For a sandbox/preview host add it to `VITE_ALLOWED_HOSTS=host1,host2`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deploy
 
-**Use GitHub Codespaces**
+Every push to `main` runs `.github/workflows/deploy.yml`: `npm ci`, tests, build, publish to GitHub Pages. Pull requests run `validate-site.yml` (lint, typecheck, tests, build) — keep them green before merging.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Tax parameters — yearly update
 
-## What technologies are used for this project?
+All rates live in `src/lib/taxParams.ts` (one object per year, each with sources and `verifiedAt`). The calculator engine is `src/lib/taxCalculatorV2.ts`; reference tests are in `src/test/taxCalculatorV2.test.ts`.
 
-This project is built with:
+| When | What to update | Source |
+| --- | --- | --- |
+| September | Minimum wage for next year → preferential ZUS, minimum health contribution | Dz.U. (rozporządzenie RM) |
+| November | Forecast average wage → full ZUS | Monitor Polski (obwieszczenie MRPiPS) |
+| Mid-December | Liniowy health deduction cap | Monitor Polski (obwieszczenie MF) |
+| Late January | Ryczałt health contribution (GUS Q4 average wage) | ZUS / GUS |
+| Any time | PIT scale, VAT limit, ryczałt rules | Dziennik Ustaw |
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Set `preliminary: true` (and add a line to `pendingNotes`) for any value not yet officially announced; the UI and PDF then show a warning. Update the tests and the static texts in `index.html` and `public/llms.txt` together with the parameters.
 
-## How can I deploy this project?
+### Open items for 2027
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Ryczałt health contribution 2027 — waiting for GUS (2026 amounts used meanwhile).
+- Liniowy health deduction cap 2027 — waiting for MF (14 100 zł used meanwhile).
+- Corporate e-mail address will replace `grossbuh23@gmail.com` (form, footer, calculator, PDF, `index.html`, `llms.txt`).
