@@ -1,7 +1,7 @@
 # Site content
 
 Everything a client can change without touching code lives here.
-The chat admin (`admin/`) may edit **only** these JSON files.
+The chat admin [ContentPort](https://github.com/AlexK-BA/contentport) (private) may edit **only** these JSON files.
 
 | File | What it holds |
 | --- | --- |
