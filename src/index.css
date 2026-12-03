@@ -3,38 +3,39 @@
 @tailwind utilities;
 
 @layer base {
+  /* FINBIZ CENTRUM brand (logo files from the office, Oct 2026): navy #11224D, blue #1E40AF, terracotta #C38378, peach #E5A99E, ivory #FDFBF7, cream #F4EBE1 */
   :root {
-    --background: 30 20% 96%;
-    --foreground: 0 0% 13%;
+    --background: 40 60% 98%;
+    --foreground: 222 71% 13%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 13%;
+    --card-foreground: 222 71% 13%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 13%;
+    --popover-foreground: 222 71% 13%;
 
-    --primary: 153 43% 21%;
-    --primary-foreground: 30 20% 96%;
+    --primary: 223 64% 18%;
+    --primary-foreground: 40 60% 98%;
 
-    --secondary: 28 18% 87%;
-    --secondary-foreground: 0 0% 13%;
+    --secondary: 32 46% 92%;
+    --secondary-foreground: 222 71% 13%;
 
-    --muted: 28 18% 87%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 32 46% 92%;
+    --muted-foreground: 222 20% 38%;
 
-    --accent: 42 41% 58%;
-    --accent-foreground: 0 0% 13%;
+    --accent: 9 38% 62%;
+    --accent-foreground: 222 71% 13%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 28 18% 82%;
-    --input: 28 18% 82%;
-    --ring: 153 43% 21%;
+    --border: 32 30% 85%;
+    --input: 32 30% 85%;
+    --ring: 226 71% 40%;
 
     --radius: 0.5rem;
 
-    --terracotta: 22 30% 59%;
+    --terracotta: 9 38% 62%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
