@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Админка finbizcentrum.pl</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { --bg: var(--tg-theme-bg-color, #fff); --fg: var(--tg-theme-text-color, #111); --hint: var(--tg-theme-hint-color, #888);
+          --btn: var(--tg-theme-button-color, #1f6feb); --btnfg: var(--tg-theme-button-text-color, #fff); --card: var(--tg-theme-secondary-bg-color, #f3f4f6); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 640px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 18px; margin: 4px 0 12px; }
+  input, textarea, select { width: 100%; padding: 10px; border: 1px solid var(--hint); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; }
+  button { padding: 10px 14px; border: 0; border-radius: 10px; background: var(--btn); color: var(--btnfg); font: inherit; cursor: pointer; }
+  button.ghost { background: var(--card); color: var(--fg); }
+  button:disabled { opacity: .5; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; } .row > * { flex: 1; }
+  .card { background: var(--card); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; } .tabs button { flex: 1; } .tabs button.on { outline: 2px solid var(--btn); }
+  .msg { padding: 8px 10px; border-radius: 12px; margin: 6px 0; white-space: pre-wrap; } .me { background: var(--btn); color: var(--btnfg); margin-left: 15%; } .ai { background: var(--card); margin-right: 15%; }
+  .hint { color: var(--hint); font-size: 13px; } .err { color: #d1242f; white-space: pre-wrap; }
+  ul { margin: 4px 0; padding-left: 18px; } a { color: var(--btn); }
+  .hidden { display: none; } label { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--hint); }
+</style>
+</head>
+<body>
+<main>
+  <section id="login">
+    <h1>Админка сайта finbizcentrum.pl</h1>
+    <label>Логин</label><input id="l-login" autocomplete="username">
+    <label>Пароль</label><input id="l-pass" type="password" autocomplete="current-password">
+    <p><button id="l-go" style="width:100%">Войти</button></p>
+    <p id="l-err" class="err"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="tabs"><button data-tab="chat" class="on">Чат</button><button data-tab="hist">История</button><button data-tab="adm" class="hidden" id="tab-adm">Настройки</button></div>
+
+    <div id="t-chat">
+      <div id="msgs"><div class="msg ai">Напишите, что поменять в текстах сайта. Например: «Поменяй часы работы на 9–18» или «Добавь в FAQ вопрос про сроки сдачи документов».
+Фото, цвета и новые разделы делает команда — я передам такой запрос.</div></div>
+      <div class="row" style="margin-top:8px"><textarea id="in" rows="2" placeholder="Что изменить?"></textarea></div>
+      <p><button id="send" style="width:100%">Отправить</button></p>
+      <div class="card" id="draft"></div>
+      <p class="hint" id="usage"></p>
+    </div>
+
+    <div id="t-hist" class="hidden"><div id="hist"></div></div>
+
+    <div id="t-adm" class="hidden">
+      <div class="card"><b>Модель и лимиты</b>
+        <label>Модель</label><select id="s-model"></select>
+        <label>Макс. токенов на ответ</label><input id="s-max" type="number">
+        <label>Запросов в день (на клиента)</label><input id="s-rpd" type="number">
+        <label>Токенов в месяц (на клиента)</label><input id="s-tpm" type="number">
+        <label><input id="s-en" type="checkbox" style="width:auto"> Редактирование включено</label>
+        <p><button id="s-save">Сохранить</button></p></div>
+      <div class="card"><b>Пользователи</b><div id="users"></div>
+        <label>Новый: логин / имя / Telegram ID / пароль (мин. 10)</label>
+        <div class="row"><input id="u-login" placeholder="dina"><input id="u-name" placeholder="Дина"></div>
+        <div class="row" style="margin-top:6px"><input id="u-tid" placeholder="Telegram ID"><input id="u-pass" type="password" placeholder="Пароль"></div>
+        <p><button id="u-add">Добавить</button></p></div>
+      <div class="card"><b>Запросы от клиентов (не контент)</b><div id="reqs"></div></div>
+    </div>
+    <p id="err" class="err"></p>
+  </section>
+</main>
+<script>
+const tg = window.Telegram?.WebApp; tg?.ready(); tg?.expand();
+const $ = (id) => document.getElementById(id);
+let token = sessionStorage.getItem("t") || "", role = sessionStorage.getItem("r") || "";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: body ? JSON.stringify(body) : undefined });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/api/login") { logout(); }
+  if (!r.ok) throw new Error(data.error || "Ошибка");
+  return data;
+}
+function logout() { token = ""; sessionStorage.clear(); $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
+function show() { $("login").classList.add("hidden"); $("app").classList.remove("hidden"); if (role === "superadmin") $("tab-adm").classList.remove("hidden"); loadDraft(); }
+
+$("l-go").onclick = async () => {
+  $("l-err").textContent = "";
+  try {
+    const d = await api("/api/login", { initData: tg?.initData || "", login: $("l-login").value, password: $("l-pass").value });
+    token = d.token; role = d.role; sessionStorage.setItem("t", token); sessionStorage.setItem("r", role); show();
+  } catch (e) { $("l-err").textContent = e.message; }
+};
+
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  ["chat", "hist", "adm"].forEach((t) => $("t-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  if (b.dataset.tab === "hist") loadHist(); if (b.dataset.tab === "adm") loadAdm();
+});
+
+function addMsg(text, cls) { const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; $("msgs").appendChild(d); d.scrollIntoView({ behavior: "smooth" }); }
+
+$("send").onclick = async () => {
+  const text = $("in").value.trim(); if (!text) return;
+  $("in").value = ""; addMsg(text, "me"); $("send").disabled = true; $("err").textContent = "";
+  try { const d = await api("/api/chat", { message: text }); addMsg(d.reply || "Готово.", "ai"); await loadDraft(); }
+  catch (e) { addMsg(e.message, "ai"); } finally { $("send").disabled = false; }
+};
+
+async function loadDraft() {
+  try {
+    const d = await api("/api/draft");
+    const lim = d.limits ? `Сегодня запросов: ${d.usage.requestsToday} из ${d.limits.requestsPerDay}` : "";
+    $("usage").textContent = lim;
+    if (!d.changes.length) { $("draft").innerHTML = '<span class="hint">Неопубликованных правок нет.</span>'; return; }
+    const checks = { pending: "проверяется…", passed: "проверка пройдена ✓", failed: "проверка не прошла ✗" }[d.checks] || "";
+    $("draft").innerHTML = `<b>${d.rollbackOf ? "Откат" : "Правки"} (${d.changes.length})</b><ul>${d.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` +
+      (d.pr ? `<p>${d.preview ? `<a href="${esc(d.preview)}" target="_blank">Открыть превью сайта</a>` : '<span class="hint">Превью собирается (1–2 мин)…</span>'} <span class="hint">${checks}</span></p>` : "") +
+      `<div class="row">${d.pr ? '<button id="b-pub">Опубликовать</button>' : '<button id="b-prev">Сделать превью</button>'}<button class="ghost" id="b-cancel">Отменить всё</button></div>`;
+    $("b-prev")?.addEventListener("click", () => act("preview"));
+    $("b-pub")?.addEventListener("click", () => act("publish"));
+    $("b-cancel").addEventListener("click", () => { if (confirm("Отменить все неопубликованные правки?")) act("cancel"); });
+    if (d.pr && (!d.preview || d.checks === "pending")) setTimeout(loadDraft, 15000);
+  } catch (e) { $("err").textContent = e.message; }
+}
+async function act(action) {
+  $("err").textContent = "";
+  try { await api("/api/draft", { action }); if (action === "publish") addMsg("Опубликовано. Сайт обновится через 1–2 минуты.", "ai"); if (action === "cancel") addMsg("Правки отменены.", "ai"); }
+  catch (e) { $("err").textContent = e.message; } loadDraft();
+}
+
+async function loadHist() {
+  try {
+    const list = await api("/api/history");
+    $("hist").innerHTML = list.length ? list.map((e) => `<div class="card"><b>${esc(e.at.slice(0, 16).replace("T", " "))}</b> · ${esc(e.by)}${e.rollbackOf ? " · откат" : ""}<ul>${e.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul><a href="${esc(e.pr)}" target="_blank">в репозитории</a> <button class="ghost" data-id="${esc(e.id)}">Откатить</button></div>`).join("") : '<p class="hint">Пока ничего не публиковалось.</p>';
+    $("hist").querySelectorAll("button[data-id]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Подготовить откат этого изменения? Его можно будет посмотреть в превью перед публикацией.")) return;
+      try { await api("/api/history", { id: b.dataset.id }); document.querySelector('[data-tab="chat"]').click(); } catch (e) { $("err").textContent = e.message; }
+    });
+  } catch (e) { $("err").textContent = e.message; }
+}
+
+async function loadAdm() {
+  try {
+    const d = await api("/api/super");
+    $("s-model").innerHTML = d.models.map((m) => `<option ${m === d.settings.model ? "selected" : ""}>${esc(m)}</option>`).join("");
+    $("s-max").value = d.settings.maxTokens; $("s-rpd").value = d.settings.limits.requestsPerDay; $("s-tpm").value = d.settings.limits.tokensPerMonth; $("s-en").checked = d.settings.enabled;
+    $("users").innerHTML = d.users.map((u) => `<div>${esc(u.name)} (${esc(u.login)}, ${esc(u.role)}, TG ${u.telegramId})${u.disabled ? " — отключён" : ""}<br><span class="hint">сегодня ${u.usage.requestsToday} запр., за месяц ${u.usage.tokensThisMonth} ток.</span>
+      ${u.role !== "superadmin" ? `<button class="ghost" data-dis="${esc(u.login)}" data-v="${u.disabled ? "" : "1"}">${u.disabled ? "Включить" : "Отключить"}</button>` : ""}</div>`).join("<hr>");
+    $("users").querySelectorAll("[data-dis]").forEach((b) => b.onclick = async () => { await api("/api/super", { action: "setDisabled", login: b.dataset.dis, disabled: !!b.dataset.v }); loadAdm(); });
+    $("reqs").innerHTML = d.requests.length ? d.requests.map((r) => `<p><b>${esc(r.by)}</b> ${esc(r.at.slice(0, 10))}: ${esc(r.text)}</p>`).join("") : '<span class="hint">Нет.</span>';
+  } catch (e) { $("err").textContent = e.message; }
+}
+$("s-save").onclick = async () => {
+  try { await api("/api/super", { action: "settings", settings: { model: $("s-model").value, maxTokens: +$("s-max").value, enabled: $("s-en").checked, limits: { requestsPerDay: +$("s-rpd").value, tokensPerMonth: +$("s-tpm").value } } }); loadAdm(); }
+  catch (e) { $("err").textContent = e.message; }
+};
+$("u-add").onclick = async () => {
+  try { await api("/api/super", { action: "addUser", login: $("u-login").value, name: $("u-name").value, telegramId: +$("u-tid").value, password: $("u-pass").value }); ["u-login", "u-name", "u-tid", "u-pass"].forEach((i) => $(i).value = ""); loadAdm(); }
+  catch (e) { $("err").textContent = e.message; }
+};
+
+if (token) show();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "finbiz-admin",
+  "private": true,
+  "type": "module",
+  "description": "Chat admin (Telegram Mini App) for editing finbizcentrum.pl content",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": { "node": ">=20" }
+}
