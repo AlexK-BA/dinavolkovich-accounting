@@ -91,7 +91,7 @@ export default function TaxCalculator({initialRevenue=12000,initialRate=0.12,hid
    <dl className="text-sm space-y-3">{[[ui.annualRevenue,r.annualRevenue],[ui.annualCosts,r.annualCosts],[ui.social,r.social],[ui.health,r.health],[ui.pit,r.pit],[ui.monthly,r.monthlyNet]].map(([k,v])=><div key={String(k)} className="flex justify-between gap-2"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium text-right">{money(Number(v))}</dd></div>)}</dl>
   </article>)}</div>
   <details className="mt-6 text-xs text-muted-foreground"><summary className="cursor-pointer">{ui.sources} · {ui.verified}: {P.verifiedAt}</summary><ul className="mt-2 list-disc pl-5 space-y-1">{P.sources.map(src=><li key={src.url}><a className="underline" href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></li>)}</ul>{preliminary&&<ul className="mt-2 list-disc pl-5 space-y-1">{P.pendingNotes.map(n=><li key={n}>{n}</li>)}</ul>}</details>
-  <p className="text-xs text-muted-foreground mt-4">{ui.disclaimer} <a href="mailto:grossbuh23@gmail.com" className="underline">{ui.contact}</a>.</p>
+  <p className="text-xs text-muted-foreground mt-4">{ui.disclaimer} <a href="/regulamin" className="underline">{ui.terms}</a> · <a href="mailto:grossbuh23@gmail.com" className="underline">{ui.contact}</a>.</p>
  </>}
  {businessType==="jdg" && <div id="tax-print-report" className="tax-print-report">
   <header className="tax-print-header"><img src="/finbiz-logo.svg" alt="FINBIZ CENTRUM"/><div><h1>{pdf.title}</h1><p>{pdf.subtitle}</p></div></header>

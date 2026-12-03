@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Link } from "react-router-dom";
+import { SHOW_CALCULATOR } from "@/lib/features";
 
 const Pricing = () => {
   const { t, lang } = useI18n();
@@ -54,9 +55,9 @@ const Pricing = () => {
                 <Link to={`/uslugi/${p.slug}`} className={`block text-center py-3 rounded-md border text-sm font-semibold transition-colors ${p.popular ? "border-primary-foreground/70 text-primary-foreground hover:bg-primary-foreground/10" : "border-primary text-primary hover:bg-primary/10"}`}>
                   {lang === "pl" ? "Dowiedz się więcej" : lang === "ru" ? "Подробнее об услуге" : "Explore service"}
                 </Link>
-                <Link to={`/kalkulator?type=${p.slug}`} className={`block text-center py-3 rounded-md text-sm font-semibold transition-colors ${p.popular ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}>
+                {SHOW_CALCULATOR && <Link to={`/kalkulator?type=${p.slug}`} className={`block text-center py-3 rounded-md text-sm font-semibold transition-colors ${p.popular ? "bg-primary-foreground text-primary hover:bg-primary-foreground/90" : "bg-primary text-primary-foreground hover:bg-primary/90"}`}>
                   {lang === "pl" ? "Oblicz podatki" : lang === "ru" ? "Рассчитать налоги" : "Calculate taxes"}
-                </Link>
+                </Link>}
               </div>
             </motion.div>
           ))}

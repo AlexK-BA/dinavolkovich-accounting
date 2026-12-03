@@ -7,6 +7,7 @@ import { I18nProvider } from "@/lib/i18n";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ServicePage from "./pages/ServicePage";
+import LegalPage from "./pages/LegalPage";
 import CalculatorPage from "./pages/CalculatorPage";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/kalkulator" element={<CalculatorPage />} />
             <Route path="/uslugi/:slug" element={<ServicePage />} />
+            <Route path="/polityka-prywatnosci" element={<LegalPage kind="privacy" />} />
+            <Route path="/regulamin" element={<LegalPage kind="terms" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

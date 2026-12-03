@@ -11,12 +11,6 @@
 
 Final price depends on the number of documents and the business profile.
 
-## Tax calculator 2027
-
-- [Calculator](https://finbizcentrum.pl/kalkulator): compares skala (12%/32%), liniowy (19%) and ryczałt for a JDG in 2027, plus a VAT estimate and a CIT/dividend estimate for sp. z o.o. Results are estimates, not tax advice.
-- 2027 parameters used: full ZUS 1 904.66 PLN/month (2 052.15 PLN with sickness insurance); preferential ZUS 433.47 PLN (469.85 PLN); minimum health contribution 432.54 PLN in January and 445.50 PLN from February 2027; PIT scale 12% up to 120 000 PLN, 32% above, tax-reducing amount 3 600 PLN; VAT exemption limit 240 000 PLN.
-- Preliminary until officially announced: 2027 ryczałt health contribution (depends on GUS Q4 2026 wage, late January 2027) and the 2027 liniowy health deduction cap (MF announcement).
-
 ## Contact
 
 - Phone: +48 511 183 644
@@ -25,3 +19,8 @@ Final price depends on the number of documents and the business profile.
 - Google Business Profile and client reviews: https://www.google.com/maps/place/?q=place_id:ChIJKYMgdf_NHkcRAuOrGPZ9bzA
 - Hours: Mon–Fri 10:00–18:00
 - Enquiry form: https://finbizcentrum.pl/#contact
+
+## Legal
+
+- [Privacy policy (RODO/GDPR)](https://finbizcentrum.pl/polityka-prywatnosci)
+- [Website terms (Regulamin)](https://finbizcentrum.pl/regulamin)

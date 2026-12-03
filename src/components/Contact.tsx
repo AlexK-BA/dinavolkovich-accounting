@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
@@ -65,6 +66,7 @@ const Contact = () => {
                   <Send className="w-4 h-4" />
                   {lang === "pl" ? "Otwórz wiadomość e-mail" : lang === "ru" ? "Открыть письмо для отправки" : "Open email to send"}
                 </button>
+                <p className="text-xs text-muted-foreground">{t("contact.privacyNote")} <Link to="/polityka-prywatnosci" className="underline">{t("footer.privacy")}</Link>.</p>
               </form>
             )}
           </motion.div>

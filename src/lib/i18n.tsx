@@ -181,6 +181,9 @@ const t: Translations = {
   },
   "footer.nav": { ru: "Навигация", en: "Navigation", pl: "Nawigacja" },
   "footer.legal": { ru: "Юридическая информация", en: "Legal Information", pl: "Informacje prawne" },
+  "footer.privacy": { ru: "Политика конфиденциальности", en: "Privacy policy", pl: "Polityka prywatności" },
+  "footer.terms": { ru: "Правила сайта", en: "Terms of use", pl: "Regulamin" },
+  "contact.privacyNote": { ru: "Администратор данных — FINBIZ CENTRUM sp. z o.o. Подробнее:", en: "Data controller: FINBIZ CENTRUM sp. z o.o. Details:", pl: "Administratorem danych jest FINBIZ CENTRUM sp. z o.o. Szczegóły:" },
   "footer.rights": { ru: "Все права защищены.", en: "All rights reserved.", pl: "Wszelkie prawa zastrzeżone." },
 
   // FAQ
