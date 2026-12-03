@@ -1,8 +1,8 @@
 {
-  "name": "finbiz-admin",
+  "name": "content-bot",
   "private": true,
   "type": "module",
-  "description": "Chat admin (Telegram Mini App) for editing finbizcentrum.pl content",
+  "description": "Reusable chat content admin: Telegram Mini App + MCP, providers for Git JSON and WordPress",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

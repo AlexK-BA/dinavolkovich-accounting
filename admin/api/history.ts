@@ -1,30 +1,31 @@
-import { handler, json, requireSession } from "../lib/http";
+import { handler, json, requireSession, requireProject } from "../lib/http";
 import { getStore } from "../lib/store";
-import { inverse, resolveFaqRemovals, applyAll, EditError } from "../lib/content";
-import { loadDraft, saveDraft, makePreview, type HistoryEntry } from "../lib/draft";
-import * as gh from "../lib/github";
+import { getSettings } from "../lib/settings";
+import { inverse, resolveRemovals, applyAll, EditError } from "../lib/content";
+import { loadDraft, makePreview, historyKey, type HistoryEntry } from "../lib/draft";
 
-/** Published changes (newest first). Every entry is a commit in the site repository. */
+/** Published changes of a project (newest first). */
 export const GET = handler(async (req) => {
-  await requireSession(req);
-  const list = await getStore().lrange<HistoryEntry>("history", 0, 49);
+  const u = await requireSession(req);
+  const { project } = await requireProject(u, new URL(req.url).searchParams.get("project"));
+  const list = await getStore().lrange<HistoryEntry>(historyKey(project.id), 0, 49);
   return json(list.map(({ ops: _ops, ...rest }) => rest));
 });
 
-/** Rollback: builds a draft that restores the previous texts, then opens a preview. Publishing it is a separate step. */
+/** Rollback: a draft that restores the previous texts, opened as a preview. Publishing it is a separate step. */
 export const POST = handler(async (req) => {
   const u = await requireSession(req);
+  const { id, project: projectId } = (await req.json()) as { id?: string; project?: string };
+  const { project, provider } = await requireProject(u, projectId);
   const store = getStore();
-  const { id } = (await req.json()) as { id?: string };
-  const entry = (await store.lrange<HistoryEntry>("history", 0, 499)).find((e) => e.id === id);
+  const entry = (await store.lrange<HistoryEntry>(historyKey(project.id), 0, 499)).find((e) => e.id === id);
   if (!entry) throw new EditError("Изменение не найдено.");
   if (u.role !== "superadmin" && entry.login !== u.login) throw new EditError("Откатить можно только свои изменения.");
-  const current = await loadDraft(store, u.login);
-  if (current.ops.length) throw new EditError("Сначала опубликуйте или отмените текущие правки.");
-  const content = await gh.readContent(await gh.mainSha());
-  const ops = resolveFaqRemovals(content, inverse(entry.ops));
-  applyAll(content, ops); // fails early if the texts were changed again since
-  const draft = await makePreview(store, u, { ops, requests: [`Откат изменения от ${entry.at.slice(0, 10)} (${entry.by})`], rollbackOf: entry.id });
-  await saveDraft(store, u.login, draft);
-  return json({ ok: true, pr: draft.pr?.url });
+  if ((await loadDraft(store, u.login, project.id)).ops.length) throw new EditError("Сначала опубликуйте или отмените текущие правки.");
+  const { content } = await provider.load();
+  const ops = resolveRemovals(content, inverse(entry.ops));
+  applyAll(structuredClone(content), ops, provider.lists); // fails early if texts changed again since
+  const draft = await makePreview(store, await getSettings(store), u, project, provider,
+    { ops, requests: [`Откат изменения от ${entry.at.slice(0, 10)} (${entry.by})`], rollbackOf: entry.id });
+  return json({ ok: true, pr: draft.preview?.url ?? null });
 });

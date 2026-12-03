@@ -1,35 +1,34 @@
-import { handler, json, requireSession } from "../lib/http";
+import { handler, json, requireSession, requireProject } from "../lib/http";
 import { getStore } from "../lib/store";
 import { describe } from "../lib/content";
 import { loadDraft, makePreview, cancelDraft, publishDraft } from "../lib/draft";
-import { checksState, getPr, previewUrl } from "../lib/github";
-import { getUsage } from "../lib/limits";
+import { beforeStatus, getUsage } from "../lib/guards";
 import { getSettings } from "../lib/settings";
 
-/** Current draft: list of changes, preview link and whether it can be published. */
+/** Current draft: list of changes, preview link and checks. Never calls the LLM. */
 export const GET = handler(async (req) => {
   const u = await requireSession(req);
+  const { project, provider } = await requireProject(u, new URL(req.url).searchParams.get("project"));
   const store = getStore();
-  const d = await loadDraft(store, u.login);
-  let preview: string | null = null, checks: string | null = null;
-  if (d.pr && d.branch) {
-    const head = (await getPr(d.pr.number)).headSha;
-    preview = await previewUrl(d.branch, head).catch(() => null);
-    checks = await checksState(head).catch(() => null);
-  }
+  await beforeStatus(store, u.login);
+  const d = await loadDraft(store, u.login, project.id);
+  const status = d.preview ? await provider.previewStatus(d.preview).catch(() => null) : null;
   const [usage, settings] = await Promise.all([getUsage(store, u.login), getSettings(store)]);
-  return json({ changes: d.ops.map(describe), pr: d.pr?.url ?? null, preview, checks, rollbackOf: d.rollbackOf ?? null,
+  return json({ project: project.id, changes: d.ops.map(describe), pr: d.preview?.url ?? null, hasPreview: !!d.preview,
+    preview: status?.previewUrl ?? null, checks: status?.checks ?? null, rollbackOf: d.rollbackOf ?? null,
     usage, limits: u.role === "superadmin" ? null : settings.limits });
 });
 
 /** action: preview | cancel | publish */
 export const POST = handler(async (req) => {
   const u = await requireSession(req);
+  const { action, project: projectId } = (await req.json()) as { action?: string; project?: string };
+  const { project, provider } = await requireProject(u, projectId);
   const store = getStore();
-  const { action } = (await req.json()) as { action?: string };
-  const d = await loadDraft(store, u.login);
-  if (action === "preview") { const n = await makePreview(store, u, d); return json({ ok: true, pr: n.pr?.url }); }
-  if (action === "cancel") { await cancelDraft(store, u, d); return json({ ok: true }); }
-  if (action === "publish") { const e = await publishDraft(store, u, d); return json({ ok: true, id: e.id }); }
+  const settings = await getSettings(store);
+  const d = await loadDraft(store, u.login, project.id);
+  if (action === "preview") { const n = await makePreview(store, settings, u, project, provider, d); return json({ ok: true, pr: n.preview?.url ?? null }); }
+  if (action === "cancel") { await cancelDraft(store, u, project, provider, d); return json({ ok: true }); }
+  if (action === "publish") { const e = await publishDraft(store, settings, u, project, provider, d); return json({ ok: true, id: e.id }); }
   return json({ error: "Неизвестное действие." }, 400);
 });

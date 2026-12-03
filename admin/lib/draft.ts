@@ -1,76 +1,64 @@
 import type { Store } from "./store";
 import type { Session } from "./auth";
-import { applyAll, describe, validate, EditError, type Content, type Op } from "./content";
-import * as gh from "./github";
+import type { Settings } from "./settings";
+import { applyAll, describe, EditError, type Content, type Op } from "./content";
+import type { ContentProvider, PreviewRef } from "./providers/types";
+import type { Project } from "./projects";
+import { beforePreview, beforePublish, afterPublish } from "./guards";
 import { sendMessage } from "./telegram";
 
-/** Unpublished changes of one user. Ops are replayed on the latest site, so parallel code changes are never overwritten. */
-export interface Draft {
-  ops: Op[];
-  requests: string[];
-  branch?: string;
-  pr?: { number: number; url: string };
-  rollbackOf?: string;
-}
-export interface HistoryEntry { id: string; at: string; by: string; login: string; pr: string; ops: Op[]; summary: string[]; rollbackOf?: string }
+/** Unpublished changes of one user in one project. Ops are replayed on the latest content, so parallel changes are not overwritten. */
+export interface Draft { ops: Op[]; requests: string[]; preview?: PreviewRef; rollbackOf?: string }
+export interface HistoryEntry { id: string; at: string; by: string; login: string; project: string; url?: string; ops: Op[]; summary: string[]; rollbackOf?: string }
 
 export const emptyDraft = (): Draft => ({ ops: [], requests: [] });
-export const loadDraft = async (s: Store, login: string) => (await s.get<Draft>(`draft:${login}`)) ?? emptyDraft();
-export const saveDraft = (s: Store, login: string, d: Draft) => s.set(`draft:${login}`, d);
+const dkey = (login: string, project: string) => `draft:${project}:${login}`;
+export const loadDraft = async (s: Store, login: string, project: string) => (await s.get<Draft>(dkey(login, project))) ?? emptyDraft();
+export const saveDraft = (s: Store, login: string, project: string, d: Draft) => s.set(dkey(login, project), d);
+export const chatKey = (login: string, project: string) => `chat:${project}:${login}`;
+export const historyKey = (project: string) => `history:${project}`;
 
-/** Latest site content with this draft applied. */
-export async function draftContent(d: Draft): Promise<{ base: string; content: Content; applied: Op[] }> {
-  const base = await gh.mainSha();
-  const content = await gh.readContent(base);
-  const applied = applyAll(content, d.ops);
-  return { base, content, applied };
+/** Latest content + this draft. */
+export async function draftContent(p: ContentProvider, d: Draft): Promise<{ base: string; original: Content; content: Content; applied: Op[] }> {
+  const { base, content: original } = await p.load();
+  const content = structuredClone(original);
+  const applied = applyAll(content, d.ops, p.lists);
+  return { base, original, content, applied };
 }
 
-const stamp = () => new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
-const trailers = (u: Session) => `Requested-by: ${u.name} (telegram ${u.tid})\nVia: finbiz-admin chat`;
+const actor = (u: Session) => ({ name: u.name, login: u.login, tid: u.tid });
 
-/** Commits the draft to its own branch and opens a pull request; Vercel builds a preview for it. */
-export async function makePreview(store: Store, u: Session, d: Draft): Promise<Draft> {
+export async function makePreview(store: Store, s: Settings, u: Session, project: Project, p: ContentProvider, d: Draft): Promise<Draft> {
   if (!d.ops.length) throw new EditError("Пока нет правок для превью.");
-  if (d.pr) return d;
-  const { base, content, applied } = await draftContent(d);
-  const problems = validate(content);
-  if (problems.length) throw new EditError(`Правки не прошли проверку:\n${problems.join("\n")}`);
+  if (d.preview) return d; // idempotent: pressing the button twice does not start a second build
+  const { base, original, content, applied } = await draftContent(p, d);
+  const problems = p.validate(content, original);
+  if (problems.length) throw new EditError(`Правки не прошли проверку:\n${problems.slice(0, 10).join("\n")}`);
+  await beforePreview(store, project.id, u.role, s);
   const summary = applied.map(describe);
-  const branch = `content/${u.login}-${stamp()}`;
-  const title = d.rollbackOf ? `Откат правок ${d.rollbackOf.slice(0, 7)}` : `Правки контента от ${u.name}`;
-  await gh.commitContent(branch, base, content, `content: ${title}\n\n${summary.map((s) => `- ${s}`).join("\n")}\n\n${trailers(u)}`,
-    { name: `${u.name} (via FinBiz admin)`, email: "admin-bot@finbizcentrum.pl" });
-  const body = [`**Кто:** ${u.name} (Telegram ${u.tid}), через чат-админку`, `**Когда:** ${new Date().toISOString()}`, "",
-    "**Запросы:**", ...d.requests.map((r) => `> ${r}`), "", "**Изменения:**", ...summary.map((s) => `- ${s}`)].join("\n");
-  const pr = await gh.openPr(branch, title, body);
-  const next = { ...d, ops: applied, branch, pr };
-  await saveDraft(store, u.login, next);
+  const preview = await p.createPreview(content, original, base, actor(u), summary, d.requests);
+  const next = { ...d, ops: applied, preview };
+  await saveDraft(store, u.login, project.id, next);
   return next;
 }
 
-export async function cancelDraft(store: Store, u: Session, d: Draft) {
-  if (d.pr && d.branch) await gh.closePr(d.pr.number, d.branch);
-  await saveDraft(store, u.login, emptyDraft());
-  await store.del(`chat:${u.login}`);
+export async function cancelDraft(store: Store, u: Session, project: Project, p: ContentProvider, d: Draft) {
+  if (d.preview) await p.cancel(d.preview);
+  await saveDraft(store, u.login, project.id, emptyDraft());
+  await store.del(chatKey(u.login, project.id));
 }
 
-/** Merges the pull request after the site build and tests passed; records who published what. */
-export async function publishDraft(store: Store, u: Session, d: Draft): Promise<HistoryEntry> {
-  if (!d.pr || !d.branch) throw new EditError("Сначала сделайте превью.");
-  const pr = await gh.getPr(d.pr.number);
-  if (pr.merged || pr.state !== "open") throw new EditError("Это превью уже закрыто. Отмените правки и начните заново.");
-  const checks = await gh.checksState(pr.headSha);
-  if (checks === "pending") throw new EditError("Сайт ещё проверяется. Подождите минуту и нажмите снова.");
-  if (checks === "failed") throw new EditError("Проверка сайта не прошла. Отмените правки или напишите Алексу.");
+export async function publishDraft(store: Store, s: Settings, u: Session, project: Project, p: ContentProvider, d: Draft): Promise<HistoryEntry> {
+  if (!d.preview) throw new EditError("Сначала сделайте превью.");
+  await beforePublish(store, project.id, u.role, s);
   const summary = d.ops.map(describe);
-  const sha = await gh.mergePr(d.pr.number, pr.headSha, `content: правки от ${u.name} (#${d.pr.number})`,
-    `${summary.map((s) => `- ${s}`).join("\n")}\n\n${trailers(u)}`);
-  const entry: HistoryEntry = { id: sha, at: new Date().toISOString(), by: u.name, login: u.login, pr: d.pr.url, ops: d.ops, summary, rollbackOf: d.rollbackOf };
-  await store.lpush("history", entry, 500);
-  await saveDraft(store, u.login, emptyDraft());
-  await store.del(`chat:${u.login}`);
-  const admin = process.env.SUPERADMIN_TELEGRAM_ID;
-  if (admin && u.role !== "superadmin") await sendMessage(admin, `${u.name} опубликовала правки на сайте:\n${summary.join("\n")}\n${d.pr.url}`);
+  const res = await p.publish(d.preview, actor(u), summary);
+  await afterPublish(store, project.id);
+  const entry: HistoryEntry = { id: res.id, at: new Date().toISOString(), by: u.name, login: u.login, project: project.id, url: res.url ?? d.preview.url, ops: d.ops, summary, rollbackOf: d.rollbackOf };
+  await store.lpush(historyKey(project.id), entry, 500);
+  await saveDraft(store, u.login, project.id, emptyDraft());
+  await store.del(chatKey(u.login, project.id));
+  const admin = project.notifyTelegramId ?? process.env.SUPERADMIN_TELEGRAM_ID;
+  if (admin && u.role !== "superadmin") await sendMessage(admin, `${u.name} опубликовал(а) правки на ${project.name}:\n${summary.join("\n")}${entry.url ? `\n${entry.url}` : ""}`);
   return entry;
 }
