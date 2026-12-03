@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 const Contact = () => {
   const { t, lang } = useI18n();
   const selectedService = new URLSearchParams(window.location.search).get("service");
-  const serviceName: Record<string,string> = {jdg:"JDG", "jdg-vat":"JDG + VAT", "sp-z-oo":"Sp. z o.o.", "kadry-place":"Kadry i płace", rejestracja:"Rejestracja"};
+  const serviceName: Record<string,string> = {jdg:"JDG", "jdg-vat":"JDG + VAT", "sp-z-oo":"Sp. z o.o.", "kadry-place":"Kadry i płace"};
 
   const serviceOption = selectedService && serviceName[selectedService] ? selectedService : "";
 
@@ -51,10 +51,10 @@ const Contact = () => {
                 <div>
                   <label className="text-sm font-medium text-foreground mb-1.5 block">{t("contact.type")}</label>
                   <select name="type" defaultValue={serviceOption} className="w-full px-4 py-3 rounded-md border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
-                    {serviceOption && !["jdg", "sp-z-oo", "rejestracja"].includes(serviceOption) && <option value={serviceOption}>{serviceName[serviceOption]}</option>}
+                    {serviceOption && !["jdg", "sp-z-oo", "plan"].includes(serviceOption) && <option value={serviceOption}>{serviceName[serviceOption]}</option>}
                     <option value="jdg">{t("contact.type.jdg")}</option>
                     <option value="sp-z-oo">{t("contact.type.sp")}</option>
-                    <option value="rejestracja">{t("contact.type.plan")}</option>
+                    <option value="plan">{t("contact.type.plan")}</option>
                     <option value="other">{t("contact.type.other")}</option>
                   </select>
                 </div>

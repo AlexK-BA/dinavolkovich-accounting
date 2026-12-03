@@ -52,12 +52,6 @@ const t: Translations = {
     en: "Payroll calculation, ZUS contributions, employment contracts, civil contracts.",
     pl: "Naliczanie wynagrodzeń, ZUS, umowy o pracę, umowy zlecenie i o dzieło.",
   },
-  "services.s4.title": { ru: "Регистрация бизнеса", en: "Business Registration", pl: "Rejestracja firmy" },
-  "services.s4.desc": {
-    ru: "Помощь в регистрации JDG и sp. z o.o. — от выбора формы до получения NIP и REGON.",
-    en: "Help with JDG and sp. z o.o. registration — from choosing a form to obtaining NIP and REGON.",
-    pl: "Pomoc w rejestracji JDG i sp. z o.o. — od wyboru formy po uzyskanie NIP i REGON.",
-  },
 
   // Process
   "process.title": { ru: "Как начать", en: "How to Start", pl: "Jak zacząć" },
@@ -117,8 +111,6 @@ const t: Translations = {
   "about.a4.title": { ru: "Онлайн", en: "Online", pl: "Online" },
   "about.a4.desc": { ru: "Работаем удалённо по всей Польше. Документы — в электронном виде", en: "We work remotely across Poland. Documents in electronic form", pl: "Pracujemy zdalnie w całej Polsce. Dokumenty w formie elektronicznej" },
   "about.extra": { ru: "Дополнительные услуги", en: "Additional Services", pl: "Dodatkowe usługi" },
-  "about.e1": { ru: "Юридическая поддержка бизнеса", en: "Business legal support", pl: "Wsparcie prawne dla biznesu" },
-  "about.e2": { ru: "Помощь с легализацией в Польше", en: "Help with legalization in Poland", pl: "Pomoc w legalizacji w Polsce" },
   "about.e4": { ru: "Обучение предпринимателей", en: "Entrepreneur training", pl: "Szkolenia dla przedsiębiorców" },
   "about.e5": { ru: "Бухгалтерия для фондов и организаций", en: "Accounting for funds & organizations", pl: "Księgowość dla fundacji i organizacji" },
 
