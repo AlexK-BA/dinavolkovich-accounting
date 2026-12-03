@@ -1,3 +1,4 @@
+import contacts from "@/content/contacts.json";
 import { Link } from "react-router-dom";
 
 import { motion } from "framer-motion";
@@ -18,7 +19,7 @@ const Contact = () => {
     const chosenType = String(data.get("type") || "");
     const subject = encodeURIComponent("Zapytanie FINBIZ CENTRUM — " + (serviceName[chosenType] || chosenType));
     const body = encodeURIComponent(["Imię: " + String(data.get("name") || ""), "Telefon: " + String(data.get("phone") || ""), "Email: " + String(data.get("email") || ""), "Rodzaj: " + (serviceName[chosenType] || chosenType), "", String(data.get("message") || "")].join("\n"));
-    window.location.href = `mailto:grossbuh23@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${contacts.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -75,21 +76,21 @@ const Contact = () => {
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0"><MapPin className="w-5 h-5 text-primary" /></div>
               <div>
                 <h4 className="font-semibold text-foreground text-sm">{t("contact.address")}</h4>
-                <p className="text-sm text-muted-foreground mt-1">Chmielna 2/31, 00-020 Warszawa, Polska</p>
+                <p className="text-sm text-muted-foreground mt-1">{contacts.address}</p>
               </div>
             </div>
             <div className="flex gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0"><Phone className="w-5 h-5 text-primary" /></div>
               <div>
                 <h4 className="font-semibold text-foreground text-sm">{t("contact.phone")}</h4>
-                <a href="tel:511183644" className="text-sm text-muted-foreground mt-1 block hover:text-primary transition-colors">511 183 644</a>
+                {contacts.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="text-sm text-muted-foreground mt-1 block hover:text-primary transition-colors">{p}</a>)}
               </div>
             </div>
             <div className="flex gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0"><Mail className="w-5 h-5 text-primary" /></div>
               <div>
                 <h4 className="font-semibold text-foreground text-sm">{t("contact.email")}</h4>
-                <a href="mailto:grossbuh23@gmail.com" className="text-sm text-muted-foreground mt-1 block hover:text-primary transition-colors">grossbuh23@gmail.com</a>
+                <a href={`mailto:${contacts.email}`} className="text-sm text-muted-foreground mt-1 block hover:text-primary transition-colors">{contacts.email}</a>
               </div>
             </div>
             <div className="flex gap-4">
