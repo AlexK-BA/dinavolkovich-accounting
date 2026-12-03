@@ -49,3 +49,10 @@ describe("calculator is hidden from the public site", () => {
     expect(screen.queryByText(/Wstępna kalkulacja/)).toBeNull();
   });
 });
+
+describe("no consultation service", () => {
+  it("consultations page no longer exists", () => {
+    wrap(<Routes><Route path="/uslugi/:slug" element={<ServicePage />} /></Routes>, "/uslugi/konsultacje");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("404");
+  });
+});
