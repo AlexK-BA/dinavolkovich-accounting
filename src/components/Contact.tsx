@@ -76,7 +76,7 @@ const Contact = () => {
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0"><MapPin className="w-5 h-5 text-primary" /></div>
               <div>
                 <h4 className="font-semibold text-foreground text-sm">{t("contact.address")}</h4>
-                <p className="text-sm text-muted-foreground mt-1">{contacts.address}</p>
+                <p className="text-sm text-muted-foreground mt-1">{t("contact.addressNote")}: {contacts.address}</p>
               </div>
             </div>
             <div className="flex gap-4">

@@ -440,9 +440,9 @@
     "pl": "Skontaktujemy się wkrótce"
   },
   "contact.address": {
-    "ru": "Адрес",
-    "en": "Address",
-    "pl": "Adres"
+    "ru": "Работаем онлайн по всей Польше",
+    "en": "Online service across Poland",
+    "pl": "Obsługa online w całej Polsce"
   },
   "contact.hours": {
     "ru": "Часы работы",
@@ -508,5 +508,10 @@
     "ru": "Ответы на популярные вопросы предпринимателей",
     "en": "Answers to common questions from entrepreneurs",
     "pl": "Odpowiedzi na popularne pytania przedsiębiorców"
+  },
+  "contact.addressNote": {
+    "ru": "Адрес для корреспонденции (без приёма клиентов)",
+    "en": "Correspondence address (no in-person visits)",
+    "pl": "Adres korespondencyjny (bez obsługi na miejscu)"
   }
 }
