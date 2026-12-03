@@ -8,7 +8,7 @@ import CompanyEstimate from "@/components/CompanyEstimate";
 import { SHOW_CALCULATOR } from "@/lib/features";
 
 
-type Slug = "jdg" | "jdg-vat" | "sp-z-oo" | "kadry-place" | "rejestracja";
+type Slug = "jdg" | "jdg-vat" | "sp-z-oo" | "kadry-place";
 const copy = {
   pl: {
     back: "Wszystkie usługi", heading: "Usługi księgowe", scope: "Co obejmuje usługa",
@@ -19,7 +19,6 @@ const copy = {
       "jdg-vat": ["Księgowość JDG + VAT", "Obsługa JDG z rozliczeniami VAT i JPK_V7.", ["KPiR lub ryczałt", "Rozliczenia VAT i JPK_V7", "ZUS i PIT", "Wsparcie przy dokumentach"]],
       "sp-z-oo": ["Księgowość sp. z o.o.", "Pełne księgi rachunkowe dla spółek z ograniczoną odpowiedzialnością.", ["Pełna księgowość", "CIT, VAT i JPK", "Sprawozdania finansowe", "Bieżąca obsługa spółki"]],
       "kadry-place": ["Kadry i płace", "Obsługa pracowników, umów i rozliczeń wynagrodzeń.", ["Listy płac", "ZUS pracowników", "Umowy i dokumentacja", "Obsługa kadrowa"]],
-      rejestracja: ["Rejestracja działalności", "Wsparcie przy zakładaniu JDG lub spółki.", ["Wybór formy działalności", "Przygotowanie formalności", "Rejestracja JDG lub spółki", "Rozpoczęcie rozliczeń"]],
     },
   },
   ru: {
@@ -31,7 +30,6 @@ const copy = {
       "jdg-vat": ["Бухгалтерия JDG + VAT", "Ведение JDG с отчётностью VAT и JPK_V7.", ["KPiR или ryczałt", "VAT и JPK_V7", "ZUS и PIT", "Поддержка с документами"]],
       "sp-z-oo": ["Бухгалтерия sp. z o.o.", "Полный бухгалтерский учёт для компаний.", ["Полная бухгалтерия", "CIT, VAT и JPK", "Годовая финансовая отчётность", "Сопровождение компании"]],
       "kadry-place": ["Кадры и зарплаты", "Ведение сотрудников, договоров и начислений.", ["Расчёт зарплат", "ZUS сотрудников", "Договоры и документы", "Кадровое сопровождение"]],
-      rejestracja: ["Регистрация бизнеса", "Помощь с открытием JDG или компании.", ["Выбор формы бизнеса", "Подготовка документов", "Регистрация JDG или компании", "Запуск бухгалтерского учёта"]],
     },
   },
   en: {
@@ -43,7 +41,6 @@ const copy = {
       "jdg-vat": ["JDG + VAT accounting", "JDG bookkeeping with VAT and JPK_V7 reporting.", ["KPiR or lump-sum", "VAT and JPK_V7", "ZUS and PIT", "Document support"]],
       "sp-z-oo": ["Sp. z o.o. accounting", "Full accounting books for limited liability companies.", ["Full accounting", "CIT, VAT and JPK", "Annual financial statements", "Company support"]],
       "kadry-place": ["Payroll and HR", "Employee, contract and payroll administration.", ["Payroll calculations", "Employee ZUS", "Contracts and documents", "HR administration"]],
-      rejestracja: ["Business registration", "Support for establishing a JDG or company.", ["Choosing a business structure", "Preparing documents", "JDG or company registration", "Accounting onboarding"]],
     },
   },
 } as const;

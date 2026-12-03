@@ -37,7 +37,7 @@ const About = () => {
             className="bg-primary rounded-2xl p-10 text-primary-foreground">
             <h3 className="text-2xl font-bold mb-6">{t("about.extra")}</h3>
             <ul className="space-y-4 text-sm opacity-90">
-              {["e1", "e2", "e4", "e5"].map((k) => (
+              {["e4", "e5"].map((k) => (
                 <li key={k} className="flex items-start gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
                   {t(`about.${k}`)}

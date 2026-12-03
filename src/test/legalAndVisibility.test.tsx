@@ -56,3 +56,10 @@ describe("no consultation service", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("404");
   });
 });
+
+describe("no legal or registration services", () => {
+  it("registration page no longer exists", () => {
+    wrap(<Routes><Route path="/uslugi/:slug" element={<ServicePage />} /></Routes>, "/uslugi/rejestracja");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("404");
+  });
+});
