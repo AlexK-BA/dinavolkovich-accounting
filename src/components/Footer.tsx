@@ -1,3 +1,4 @@
+import contacts from "@/content/contacts.json";
 const logo = "/finbiz-logo-dark.svg";
 import { Link } from "react-router-dom";
 import { useI18n } from "@/lib/i18n";
@@ -32,7 +33,7 @@ const Footer = () => {
               <p>REGON: 54401217000000</p>
               <Link to="/polityka-prywatnosci" className="block pt-2 underline underline-offset-2 hover:opacity-100">{t("footer.privacy")}</Link>
               <Link to="/regulamin" className="block underline underline-offset-2 hover:opacity-100">{t("footer.terms")}</Link>
-              <a href="mailto:grossbuh23@gmail.com" className="block pt-2 underline underline-offset-2 hover:opacity-100">grossbuh23@gmail.com</a>
+              <a href={`mailto:${contacts.email}`} className="block pt-2 underline underline-offset-2 hover:opacity-100">{contacts.email}</a>
             </div>
           </div>
         </div>
