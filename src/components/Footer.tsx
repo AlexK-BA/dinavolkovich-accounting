@@ -1,4 +1,5 @@
 const logo = "/finbiz-logo-dark.svg";
+import { Link } from "react-router-dom";
 import { useI18n } from "@/lib/i18n";
 import { GOOGLE_PROFILE_URL } from "@/lib/links";
 
@@ -29,6 +30,8 @@ const Footer = () => {
               <p>KRS: 0001224296</p>
               <p>NIP: 5253079744</p>
               <p>REGON: 54401217000000</p>
+              <Link to="/polityka-prywatnosci" className="block pt-2 underline underline-offset-2 hover:opacity-100">{t("footer.privacy")}</Link>
+              <Link to="/regulamin" className="block underline underline-offset-2 hover:opacity-100">{t("footer.terms")}</Link>
               <a href="mailto:grossbuh23@gmail.com" className="block pt-2 underline underline-offset-2 hover:opacity-100">grossbuh23@gmail.com</a>
             </div>
           </div>

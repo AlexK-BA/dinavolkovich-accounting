@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import TaxCalculatorV2 from "@/components/TaxCalculatorV2";
 import VatEstimate from "@/components/VatEstimate";
 import CompanyEstimate from "@/components/CompanyEstimate";
+import { SHOW_CALCULATOR } from "@/lib/features";
 
 
 type Slug = "jdg" | "jdg-vat" | "sp-z-oo" | "kadry-place" | "rejestracja" | "konsultacje";
@@ -57,7 +58,7 @@ export default function ServicePage() {
   if (!slug || !(slug in t.items)) return <div className="min-h-screen"><Header /><main className="max-w-5xl mx-auto px-6 py-24"><h1>404</h1><Link to="/#services">{t.back}</Link></main><Footer /></div>;
   const key = slug as Slug;
   const [title, description, features] = t.items[key];
-  const hasCalculator = key === "jdg" || key === "jdg-vat" || key === "sp-z-oo";
+  const hasCalculator = SHOW_CALCULATOR && (key === "jdg" || key === "jdg-vat" || key === "sp-z-oo");
   const example = {
     pl: {heading:"Przykład zastosowania", label:"Przykładowy scenariusz — dane ilustracyjne", jdg:"Jednoosobowa działalność usługowa: 12 000 zł przychodu i 2 000 zł kosztów miesięcznie. Porównaj formy PIT i ZUS.", vat:"Działalność usługowa VAT: 20 000 zł sprzedaży i 5 000 zł zakupów netto miesięcznie. Porównaj PIT oraz osobno VAT należny i naliczony.", company:"Spółka usługowa: 30 000 zł przychodu i 10 000 zł kosztów miesięcznie. Sprawdź CIT i wariant wypłaty dywidendy."},
     ru: {heading:"Практический пример", label:"Иллюстративный сценарий, не индивидуальный расчёт", jdg:"ИП в сфере услуг: 12 000 zł выручки и 2 000 zł расходов в месяц. Сравните PIT и ZUS.", vat:"ИП с VAT: 20 000 zł продаж и 5 000 zł покупок без VAT в месяц. Сравните PIT и отдельно входящий и исходящий VAT.", company:"Компания в сфере услуг: 30 000 zł выручки и 10 000 zł расходов в месяц. Оцените CIT и дивиденды."},
