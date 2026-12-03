@@ -8,7 +8,7 @@ import CompanyEstimate from "@/components/CompanyEstimate";
 import { SHOW_CALCULATOR } from "@/lib/features";
 
 
-type Slug = "jdg" | "jdg-vat" | "sp-z-oo" | "kadry-place" | "rejestracja" | "konsultacje";
+type Slug = "jdg" | "jdg-vat" | "sp-z-oo" | "kadry-place" | "rejestracja";
 const copy = {
   pl: {
     back: "Wszystkie usługi", heading: "Usługi księgowe", scope: "Co obejmuje usługa",
@@ -20,7 +20,6 @@ const copy = {
       "sp-z-oo": ["Księgowość sp. z o.o.", "Pełne księgi rachunkowe dla spółek z ograniczoną odpowiedzialnością.", ["Pełna księgowość", "CIT, VAT i JPK", "Sprawozdania finansowe", "Bieżąca obsługa spółki"]],
       "kadry-place": ["Kadry i płace", "Obsługa pracowników, umów i rozliczeń wynagrodzeń.", ["Listy płac", "ZUS pracowników", "Umowy i dokumentacja", "Obsługa kadrowa"]],
       rejestracja: ["Rejestracja działalności", "Wsparcie przy zakładaniu JDG lub spółki.", ["Wybór formy działalności", "Przygotowanie formalności", "Rejestracja JDG lub spółki", "Rozpoczęcie rozliczeń"]],
-      konsultacje: ["Konsultacje księgowe", "Omówienie sytuacji biznesowej i możliwych rozwiązań.", ["Analiza zapytania", "Wyjaśnienie obowiązków", "Omówienie rozliczeń", "Dalsze rekomendacje"]],
     },
   },
   ru: {
@@ -33,7 +32,6 @@ const copy = {
       "sp-z-oo": ["Бухгалтерия sp. z o.o.", "Полный бухгалтерский учёт для компаний.", ["Полная бухгалтерия", "CIT, VAT и JPK", "Годовая финансовая отчётность", "Сопровождение компании"]],
       "kadry-place": ["Кадры и зарплаты", "Ведение сотрудников, договоров и начислений.", ["Расчёт зарплат", "ZUS сотрудников", "Договоры и документы", "Кадровое сопровождение"]],
       rejestracja: ["Регистрация бизнеса", "Помощь с открытием JDG или компании.", ["Выбор формы бизнеса", "Подготовка документов", "Регистрация JDG или компании", "Запуск бухгалтерского учёта"]],
-      konsultacje: ["Бухгалтерские консультации", "Разбор ситуации и возможных решений.", ["Анализ запроса", "Объяснение обязательств", "Обсуждение налогов", "Рекомендации"]],
     },
   },
   en: {
@@ -46,7 +44,6 @@ const copy = {
       "sp-z-oo": ["Sp. z o.o. accounting", "Full accounting books for limited liability companies.", ["Full accounting", "CIT, VAT and JPK", "Annual financial statements", "Company support"]],
       "kadry-place": ["Payroll and HR", "Employee, contract and payroll administration.", ["Payroll calculations", "Employee ZUS", "Contracts and documents", "HR administration"]],
       rejestracja: ["Business registration", "Support for establishing a JDG or company.", ["Choosing a business structure", "Preparing documents", "JDG or company registration", "Accounting onboarding"]],
-      konsultacje: ["Accounting consultations", "Review of your business situation and options.", ["Review of your question", "Explaining obligations", "Discussing tax options", "Recommendations"]],
     },
   },
 } as const;

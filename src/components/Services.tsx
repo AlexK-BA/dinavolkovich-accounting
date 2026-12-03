@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { BookOpen, Building2, Users, FileText, Briefcase } from "lucide-react";
+import { BookOpen, Building2, Users, FileText } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { Link } from "react-router-dom";
 
@@ -15,7 +15,6 @@ const Services = () => {
     { slug: "sp-z-oo", icon: Building2, title: t("services.s2.title"), desc: t("services.s2.desc") },
     { slug: "kadry-place", icon: Users, title: t("services.s3.title"), desc: t("services.s3.desc") },
     { slug: "rejestracja", icon: FileText, title: t("services.s4.title"), desc: t("services.s4.desc") },
-    { slug: "konsultacje", icon: Briefcase, title: t("services.s5.title"), desc: t("services.s5.desc") },
   ];
 
   return (

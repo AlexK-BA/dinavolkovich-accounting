@@ -21,7 +21,7 @@ const t: Translations = {
     en: "Professional accounting services for JDG and sp.\u00a0z\u00a0o.o. We work online across Poland. Russian, English, Polish.",
     pl: "Profesjonalne usługi księgowe dla JDG i sp.\u00a0z\u00a0o.o. Pracujemy online w całej Polsce. Rosyjski, angielski, polski.",
   },
-  "hero.cta1": { ru: "Записаться на консультацию", en: "Book a consultation", pl: "Umów konsultację" },
+  "hero.cta1": { ru: "Обсудить обслуживание", en: "Discuss your accounting", pl: "Porozmawiajmy o obsłudze" },
   "hero.cta2": { ru: "Наши услуги", en: "Our services", pl: "Nasze usługi" },
   "hero.stat1": { ru: "постоянных клиентов", en: "regular clients", pl: "stałych klientów" },
   "hero.stat2": { ru: "лет опыта", en: "years of experience", pl: "lat doświadczenia" },
@@ -58,12 +58,6 @@ const t: Translations = {
     en: "Help with JDG and sp. z o.o. registration — from choosing a form to obtaining NIP and REGON.",
     pl: "Pomoc w rejestracji JDG i sp. z o.o. — od wyboru formy po uzyskanie NIP i REGON.",
   },
-  "services.s5.title": { ru: "Консультации", en: "Consultations", pl: "Konsultacje" },
-  "services.s5.desc": {
-    ru: "Налоговые, юридические и управленческие консультации для предпринимателей.",
-    en: "Tax, legal and management consultations for entrepreneurs.",
-    pl: "Konsultacje podatkowe, prawne i zarządcze dla przedsiębiorców.",
-  },
 
   // Process
   "process.title": { ru: "Как начать", en: "How to Start", pl: "Jak zacząć" },
@@ -74,7 +68,7 @@ const t: Translations = {
   },
   "process.s1.title": { ru: "Заявка", en: "Request", pl: "Zapytanie" },
   "process.s1.desc": { ru: "Оставьте заявку на сайте или напишите нам в мессенджер", en: "Submit a request on the website or message us", pl: "Wyślij zapytanie na stronie lub napisz do nas" },
-  "process.s2.title": { ru: "Консультация", en: "Consultation", pl: "Konsultacja" },
+  "process.s2.title": { ru: "Знакомство", en: "Introductory call", pl: "Rozmowa wstępna" },
   "process.s2.desc": { ru: "Обсуждаем ваши потребности и подбираем оптимальный пакет", en: "We discuss your needs and select the best package", pl: "Omawiamy Twoje potrzeby i dobieramy optymalny pakiet" },
   "process.s3.title": { ru: "Договор", en: "Contract", pl: "Umowa" },
   "process.s3.desc": { ru: "Подписываем договор и оформляем доверенности", en: "We sign the contract and prepare authorizations", pl: "Podpisujemy umowę i przygotowujemy pełnomocnictwa" },
@@ -95,7 +89,7 @@ const t: Translations = {
   "pricing.p1.f1": { ru: "Книга доходов и расходов", en: "Revenue & expense ledger", pl: "Książka przychodów i rozchodów" },
   "pricing.p1.f2": { ru: "Декларации ZUS", en: "ZUS declarations", pl: "Deklaracje ZUS" },
   "pricing.p1.f3": { ru: "Ежемесячная отчётность", en: "Monthly reporting", pl: "Miesięczna sprawozdawczość" },
-  "pricing.p1.f4": { ru: "Консультации по e-mail", en: "E-mail consultations", pl: "Konsultacje e-mail" },
+  "pricing.p1.f4": { ru: "Поддержка по e-mail", en: "E-mail support", pl: "Wsparcie e-mail" },
   "pricing.p2.name": { ru: "JDG + VAT", en: "JDG + VAT", pl: "JDG + VAT" },
   "pricing.p2.f1": { ru: "Всё из пакета Базовый", en: "Everything from Basic", pl: "Wszystko z pakietu Podstawowy" },
   "pricing.p2.f2": { ru: "Регистрация и декларации VAT", en: "VAT registration & declarations", pl: "Rejestracja i deklaracje VAT" },
@@ -125,7 +119,6 @@ const t: Translations = {
   "about.extra": { ru: "Дополнительные услуги", en: "Additional Services", pl: "Dodatkowe usługi" },
   "about.e1": { ru: "Юридическая поддержка бизнеса", en: "Business legal support", pl: "Wsparcie prawne dla biznesu" },
   "about.e2": { ru: "Помощь с легализацией в Польше", en: "Help with legalization in Poland", pl: "Pomoc w legalizacji w Polsce" },
-  "about.e3": { ru: "Управленческие консультации", en: "Management consulting", pl: "Konsultacje zarządcze" },
   "about.e4": { ru: "Обучение предпринимателей", en: "Entrepreneur training", pl: "Szkolenia dla przedsiębiorców" },
   "about.e5": { ru: "Бухгалтерия для фондов и организаций", en: "Accounting for funds & organizations", pl: "Księgowość dla fundacji i organizacji" },
 

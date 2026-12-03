@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 const Contact = () => {
   const { t, lang } = useI18n();
   const selectedService = new URLSearchParams(window.location.search).get("service");
-  const serviceName: Record<string,string> = {jdg:"JDG", "jdg-vat":"JDG + VAT", "sp-z-oo":"Sp. z o.o.", "kadry-place":"Kadry i płace", rejestracja:"Rejestracja", konsultacje:"Konsultacje"};
+  const serviceName: Record<string,string> = {jdg:"JDG", "jdg-vat":"JDG + VAT", "sp-z-oo":"Sp. z o.o.", "kadry-place":"Kadry i płace", rejestracja:"Rejestracja"};
 
   const serviceOption = selectedService && serviceName[selectedService] ? selectedService : "";
 
