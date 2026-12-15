@@ -18,7 +18,6 @@ const Footer = () => {
             <h4 className="font-semibold text-sm mb-4">{t("footer.nav")}</h4>
             <div className="space-y-2">
               <a href="/#services" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.services")}</a>
-              <a href="/#pricing" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.pricing")}</a>
               <a href="/#about" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.about")}</a>
               <a href="/#contact" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("nav.contact")}</a>
               <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="block text-sm opacity-60 hover:opacity-100 transition-opacity">{t("contact.google")}</a>

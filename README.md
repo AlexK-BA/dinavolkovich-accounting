@@ -39,4 +39,4 @@ Set `preliminary: true` (and add a line to `pendingNotes`) for any value not yet
 
 - Ryczałt health contribution 2027 — waiting for GUS (2026 amounts used meanwhile).
 - Liniowy health deduction cap 2027 — waiting for MF (14 100 zł used meanwhile).
-- Corporate e-mail address will replace `grossbuh23@gmail.com` (form, footer, calculator, PDF, `index.html`, `llms.txt`).
+- Corporate e-mail address will replace `finbiz.office@gmail.com` (form, footer, calculator, PDF, `index.html`, `llms.txt`).
