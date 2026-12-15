@@ -15,7 +15,7 @@ export interface LegalDoc {
   sections: { h: string; p: string[] }[];
 }
 
-const EMAIL = "grossbuh23@gmail.com";
+const EMAIL = "finbiz.office@gmail.com";
 const PHONE = "+48 511 183 644";
 const PANEL = "panel.finbizcentrum.pl";
 
@@ -138,7 +138,7 @@ export const LEGAL: Record<Lang, Record<LegalKind, LegalDoc>> = {
         {
           h: "§ 4. Charakter informacji i cen",
           p: [
-            "Treści w serwisie mają charakter ogólny i informacyjny. Ceny podane w serwisie są orientacyjne i nie stanowią oferty w rozumieniu art. 66 Kodeksu cywilnego. Zakres i cena usług są ustalane indywidualnie w umowie.",
+            "Treści w serwisie mają charakter ogólny i informacyjny. Informacje w serwisie nie stanowią oferty w rozumieniu art. 66 Kodeksu cywilnego. Zakres i cena usług są ustalane indywidualnie w umowie.",
           ],
         },
         {
@@ -297,7 +297,7 @@ export const LEGAL: Record<Lang, Record<LegalKind, LegalDoc>> = {
         {
           h: "§ 4. Информация и цены",
           p: [
-            "Материалы сайта носят общий информационный характер. Указанные цены ориентировочные и не являются офертой по ст. 66 Гражданского кодекса Польши. Объём и цена услуг определяются в договоре индивидуально.",
+            "Материалы сайта носят общий информационный характер. Информация на сайте не является офертой по ст. 66 Гражданского кодекса Польши. Объём и цена услуг определяются в договоре индивидуально.",
           ],
         },
         {
@@ -454,7 +454,7 @@ export const LEGAL: Record<Lang, Record<LegalKind, LegalDoc>> = {
         {
           h: "§ 4. Information and prices",
           p: [
-            "Content on the site is general information. Prices shown are indicative and are not an offer within the meaning of Art. 66 of the Polish Civil Code. Scope and price are agreed individually in a contract.",
+            "Content on the site is general information. Information on the site is not an offer within the meaning of Art. 66 of the Polish Civil Code. Scope and price are agreed individually in a contract.",
           ],
         },
         {
