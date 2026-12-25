@@ -55,17 +55,27 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
   }
+  #root {
+    overflow-x: clip; /* scroll-in animations start off-screen and widened the page on phones */
+  }
+  section[id] {
+    scroll-margin-top: 5rem; /* keep headings clear of the fixed header */
+  }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+  }
+}
+
+/* In components, so that pt-* on the same element can override it (room for the fixed header). */
+@layer components {
+  .section-padding {
+    @apply py-12 md:py-16 px-5 md:px-10 lg:px-16;
   }
 }
 
 @layer utilities {
   .gold-line {
     @apply h-px bg-accent;
-  }
-  .section-padding {
-    @apply py-12 md:py-16 px-5 md:px-10 lg:px-16;
   }
 }
 

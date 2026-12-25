@@ -7,6 +7,7 @@ import VatEstimate from "@/components/VatEstimate";
 import CompanyEstimate from "@/components/CompanyEstimate";
 import { useI18n } from "@/lib/i18n";
 import { SHOW_CALCULATOR } from "@/lib/features";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { useNoIndex } from "@/lib/useNoIndex";
 
 type BusinessType = "jdg" | "jdg-vat" | "sp-z-oo";
@@ -14,6 +15,7 @@ const types: BusinessType[] = ["jdg", "jdg-vat", "sp-z-oo"];
 
 export default function CalculatorPage() {
   const { lang } = useI18n();
+  usePageMeta();
   useNoIndex(!SHOW_CALCULATOR);
   const [params, setParams] = useSearchParams();
   const initial = params.get("type");
