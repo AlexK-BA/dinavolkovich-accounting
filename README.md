@@ -21,6 +21,8 @@ For a sandbox/preview host add it to `VITE_ALLOWED_HOSTS=host1,host2`.
 
 Every push to `main` runs `.github/workflows/deploy.yml`: `npm ci`, tests, build, publish to GitHub Pages. Pull requests run `validate-site.yml` (lint, typecheck, tests, build) — keep them green before merging.
 
+`npm run build` also runs `scripts/static-pages.mjs`: it writes a real HTML file for each service and legal page, because GitHub Pages answers 404 for addresses without a file. A new page goes into that script and `public/sitemap.xml`; a test compares the two.
+
 ## Tax parameters — yearly update
 
 All rates live in `src/lib/taxParams.ts` (one object per year, each with sources and `verifiedAt`). The calculator engine is `src/lib/taxCalculatorV2.ts`; reference tests are in `src/test/taxCalculatorV2.test.ts`.
