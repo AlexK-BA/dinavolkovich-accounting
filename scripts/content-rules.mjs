@@ -38,6 +38,6 @@ export function checkContent(files) {
   if (contacts && (!contacts.email || !contacts.phones?.length)) problems.push("contacts.json: email and at least one phone required");
   // They become mailto:/tel: links and structured data for search engines.
   if (contacts?.email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(contacts.email)) problems.push(`contacts.json: not an e-mail: "${contacts.email}"`);
-  for (const p of contacts?.phones ?? []) if (!/^\+\d[\d ]{7,18}$/.test(p)) problems.push(`contacts.json: phone must look like "+48 511 183 644": "${p}"`);
+  for (const p of contacts?.phones ?? []) if (!/^\+\d[\d ]{7,18}$/.test(p)) problems.push(`contacts.json: phone must look like "+48 000 000 000": "${p}"`);
   return problems;
 }
