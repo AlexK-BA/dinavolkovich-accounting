@@ -37,7 +37,7 @@ const Header = () => {
             </a>
           ))}
           <div className="relative group">
-            <button type="button" className="flex items-center gap-1 text-sm font-semibold text-primary hover:opacity-80" aria-haspopup="true">{lang === "pl" ? "Strefa klienta" : lang === "ru" ? "Кабинет клиента" : "Client area"} <ChevronDown size={15}/></button>
+            <button type="button" className="flex items-center gap-1 text-sm font-semibold text-primary hover:opacity-80" aria-haspopup="true">{t("nav.client")} <ChevronDown size={15}/></button>
             <div className="absolute right-0 top-full pt-3 hidden group-hover:block group-focus-within:block z-50 min-w-[245px]">
               <div className="rounded-lg border border-border bg-card shadow-lg p-2">{clientLinks.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-md px-3 py-3 text-sm hover:bg-secondary">{link.label}<ExternalLink size={14}/></a>)}</div>
             </div>
@@ -95,7 +95,7 @@ const Header = () => {
               {l.label}
             </a>
           ))}
-          <div className="border-t border-border mt-2 pt-2"><p className="text-xs font-semibold text-muted-foreground py-2">{lang === "pl" ? "Strefa klienta" : lang === "ru" ? "Кабинет клиента" : "Client area"}</p>{clientLinks.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center justify-between py-3 text-sm">{link.label}<ExternalLink size={15}/></a>)}</div>
+          <div className="border-t border-border mt-2 pt-2"><p className="text-xs font-semibold text-muted-foreground py-2">{t("nav.client")}</p>{clientLinks.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center justify-between py-3 text-sm">{link.label}<ExternalLink size={15}/></a>)}</div>
           <a
             href="/#contact"
             onClick={() => setOpen(false)}

@@ -4,11 +4,6 @@
     "en": "Services",
     "pl": "Usługi"
   },
-  "nav.pricing": {
-    "ru": "Цены",
-    "en": "Pricing",
-    "pl": "Cennik"
-  },
   "nav.about": {
     "ru": "О нас",
     "en": "About",
@@ -158,106 +153,6 @@
     "ru": "Начинаем бухгалтерское обслуживание вашего бизнеса",
     "en": "We start accounting services for your business",
     "pl": "Rozpoczynamy obsługę księgową Twojej firmy"
-  },
-  "pricing.title": {
-    "ru": "Цены",
-    "en": "Pricing",
-    "pl": "Cennik"
-  },
-  "pricing.desc": {
-    "ru": "Прозрачное ценообразование. Стоимость зависит от количества документов и сложности операций.",
-    "en": "Transparent pricing. Cost depends on the number of documents and complexity of operations.",
-    "pl": "Przejrzyste ceny. Koszt zależy od ilości dokumentów i złożoności operacji."
-  },
-  "pricing.popular": {
-    "ru": "Популярный",
-    "en": "Popular",
-    "pl": "Popularny"
-  },
-  "pricing.cta": {
-    "ru": "Оставить заявку",
-    "en": "Get in touch",
-    "pl": "Wyślij zapytanie"
-  },
-  "pricing.from": {
-    "ru": "от",
-    "en": "from",
-    "pl": "od"
-  },
-  "pricing.p1.name": {
-    "ru": "JDG Базовый",
-    "en": "JDG Basic",
-    "pl": "JDG Podstawowy"
-  },
-  "pricing.p1.f1": {
-    "ru": "Книга доходов и расходов",
-    "en": "Revenue & expense ledger",
-    "pl": "Książka przychodów i rozchodów"
-  },
-  "pricing.p1.f2": {
-    "ru": "Декларации ZUS",
-    "en": "ZUS declarations",
-    "pl": "Deklaracje ZUS"
-  },
-  "pricing.p1.f3": {
-    "ru": "Ежемесячная отчётность",
-    "en": "Monthly reporting",
-    "pl": "Miesięczna sprawozdawczość"
-  },
-  "pricing.p1.f4": {
-    "ru": "Поддержка по e-mail",
-    "en": "E-mail support",
-    "pl": "Wsparcie e-mail"
-  },
-  "pricing.p2.name": {
-    "ru": "JDG + VAT",
-    "en": "JDG + VAT",
-    "pl": "JDG + VAT"
-  },
-  "pricing.p2.f1": {
-    "ru": "Всё из пакета Базовый",
-    "en": "Everything from Basic",
-    "pl": "Wszystko z pakietu Podstawowy"
-  },
-  "pricing.p2.f2": {
-    "ru": "Регистрация и декларации VAT",
-    "en": "VAT registration & declarations",
-    "pl": "Rejestracja i deklaracje VAT"
-  },
-  "pricing.p2.f3": {
-    "ru": "JPK_V7",
-    "en": "JPK_V7",
-    "pl": "JPK_V7"
-  },
-  "pricing.p2.f4": {
-    "ru": "Приоритетная поддержка",
-    "en": "Priority support",
-    "pl": "Priorytetowe wsparcie"
-  },
-  "pricing.p3.name": {
-    "ru": "Sp. z o.o.",
-    "en": "Sp. z o.o.",
-    "pl": "Sp. z o.o."
-  },
-  "pricing.p3.f1": {
-    "ru": "Полная бухгалтерия",
-    "en": "Full accounting",
-    "pl": "Pełna księgowość"
-  },
-  "pricing.p3.f2": {
-    "ru": "CIT, VAT, JPK",
-    "en": "CIT, VAT, JPK",
-    "pl": "CIT, VAT, JPK"
-  },
-  "pricing.p3.f3": {
-    "ru": "Годовая отчётность",
-    "en": "Annual reporting",
-    "pl": "Sprawozdania roczne"
-  },
-  "pricing.p3.f4": {
-    "ru": "Кадры и зарплаты",
-    "en": "Payroll & HR",
-    "pl": "Kadry i płace"
   },
   "about.title": {
     "ru": "Почему выбирают нас",
@@ -429,16 +324,6 @@
     "en": "Send request",
     "pl": "Wyślij zapytanie"
   },
-  "contact.sent.title": {
-    "ru": "Заявка отправлена!",
-    "en": "Request sent!",
-    "pl": "Zapytanie wysłane!"
-  },
-  "contact.sent.desc": {
-    "ru": "Мы свяжемся с вами в ближайшее время",
-    "en": "We'll contact you shortly",
-    "pl": "Skontaktujemy się wkrótce"
-  },
   "contact.address": {
     "ru": "Работаем онлайн по всей Польше",
     "en": "Online service across Poland",
@@ -513,5 +398,35 @@
     "ru": "Адрес для корреспонденции (без приёма клиентов)",
     "en": "Correspondence address (no in-person visits)",
     "pl": "Adres korespondencyjny (bez obsługi na miejscu)"
+  },
+  "nav.client": {
+    "ru": "Кабинет клиента",
+    "en": "Client area",
+    "pl": "Strefa klienta"
+  },
+  "contact.mailNote": {
+    "ru": "Форма откроет подготовленное письмо в вашей почтовой программе. Для отправки подтвердите отправку в ней.",
+    "en": "This form opens a prepared message in your email app. Confirm sending there to submit your enquiry.",
+    "pl": "Formularz przygotowuje wiadomość w Twojej aplikacji pocztowej. Aby wysłać zapytanie, zatwierdź wysyłkę w aplikacji e-mail."
+  },
+  "contact.openMail": {
+    "ru": "Открыть письмо для отправки",
+    "en": "Open email to send",
+    "pl": "Otwórz wiadomość e-mail"
+  },
+  "partners.title": {
+    "ru": "Сервисы и технологические партнёры",
+    "en": "Systems and technology partners",
+    "pl": "Systemy i partnerzy technologiczni"
+  },
+  "partners.wfirma": {
+    "ru": "Бухгалтерская система",
+    "en": "Accounting platform",
+    "pl": "System księgowy"
+  },
+  "partners.aihub": {
+    "ru": "Технологии и автоматизация",
+    "en": "Technology and automation",
+    "pl": "Technologia i automatyzacja"
   }
 }
