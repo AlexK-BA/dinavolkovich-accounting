@@ -34,14 +34,14 @@ describe("site content", () => {
 });
 
 describe("contacts in index.html and llms.txt come from contacts.json", () => {
-  const changed = { email: "new@example.com", phones: ["+48 500 000 001"], address: "Testowa 5, 11-222 Kraków, Polska" };
+  const changed = { email: "new@example.com", phones: ["+48 000 000 001"], address: "Testowa 5, 11-222 Kraków, Polska" };
 
   it("an edited contact replaces every old one and keeps the structured data valid", () => {
     const html = fillHtml(indexHtml, changed);
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
     expect(ld).toMatchObject({ email: changed.email, telephone: changed.phones[0], address: { streetAddress: "Testowa 5", postalCode: "11-222", addressLocality: "Kraków" } });
     expect(ld.contactPoint.map((c: { telephone: string }) => c.telephone)).toEqual(changed.phones);
-    expect(html).toContain("Testowa 5, 11-222 Kraków · tel. 500 000 001");
+    expect(html).toContain("Testowa 5, 11-222 Kraków · tel. 000 000 001");
     for (const out of [html, fillText(llms, changed)]) {
       expect(out).toContain(changed.email);
       expect(out).not.toContain("%CONTACT_");
